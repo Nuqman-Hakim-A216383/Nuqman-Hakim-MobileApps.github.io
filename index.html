@@ -123,7 +123,6 @@ code { font-family: inherit; font-weight: 600; }
 .tile p { color: var(--grey); margin-top: 12px; font-size: 16px; }
 .tile p.ref { color: var(--near); }
 .tile code { color: var(--sdg); }
-.tile .shot { margin-top: 18px; border-radius: 14px; border: 1px solid var(--line); max-height: 260px; object-fit: contain; }
 .gallery-controls { display: flex; justify-content: flex-end; gap: 14px; width: min(980px, 88%); margin: 0 auto; align-items: center; }
 .dots { display: flex; gap: 10px; margin-right: auto; background: #E8E8ED; padding: 12px 18px; border-radius: 999px; }
 .dots button { width: 8px; height: 8px; border-radius: 50%; border: 0; background: #A1A1A6; cursor: pointer; transition: width .3s; }
@@ -247,6 +246,40 @@ code { font-family: inherit; font-weight: 600; }
   .closing { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) { .credit { grid-template-columns: 1fr; gap: 4px; } .note { padding: 26px 22px; } }
+
+/* ---------- Reflection journal ---------- */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.more { position: relative; display: inline-block; margin-top: 16px; color: var(--sdg); font-weight: 600; font-size: 16px; }
+.more:hover { text-decoration: underline; }
+.morewrap { margin-top: 10px; }
+.sec-dark .more { color: var(--sdg-bright); }
+.journal { margin-top: clamp(70px, 9vw, 120px); }
+.journal-intro { color: var(--grey); font-size: 19px; }
+.entry { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 56px; padding: clamp(40px, 6vw, 72px) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 40px; align-items: start; }
+.entry:last-child { border-bottom: 0; padding-bottom: 0; }
+.entry header, .entry .full, .entry.n3 .shots { grid-column: 1 / -1; }
+.entry h3 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; font-weight: 700; letter-spacing: -.015em; margin-top: 4px; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.n1 .shots { grid-template-columns: minmax(0, 270px); justify-content: center; }
+.n3 .shots { grid-template-columns: repeat(3, minmax(0, 230px)); justify-content: center; gap: 36px; }
+.entry figure a { display: block; }
+.entry img { display: block; width: 100%; height: auto; }
+.ph img { border-radius: 22px; border: 1px solid var(--line); }
+.code img { border-radius: 12px; }
+.code { margin-top: 28px; }
+.code.full { margin-top: 0; }
+.entry figcaption { margin-top: 10px; font-size: 14px; line-height: 1.4; color: var(--grey); }
+.ph figcaption { text-align: center; }
+.notes h4 { font-size: 17px; font-weight: 600; color: var(--near); }
+.notes p { margin-top: 6px; font-size: 17px; line-height: 1.55; color: #424245; max-width: 66ch; }
+.notes p + h4 { margin-top: 22px; }
+.notes code { color: var(--sdg); }
+.n3 .notes { grid-column: 1 / -1; max-width: 720px; margin: 8px auto 0; }
+@media (max-width: 860px) {
+  .entry { grid-template-columns: minmax(0, 1fr); }
+  .n3 .shots { gap: 12px; }
+  .n3 .ph img, .n2 .ph img { border-radius: 14px; }
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
@@ -412,7 +445,7 @@ code { font-family: inherit; font-weight: 600; }
           <h3>A screen, from nothing but boxes.</h3>
           <p>I recreated the MACC Mobile main screen under my own brand using only Row, Column, Box, Image and Text.</p>
           <p class="ref">I learned to sketch a screen as nested containers before writing code. The first version was cluttered, and removing elements taught me more than adding them.</p>
-          <img class="shot" src="images/lab1.png" alt="WhistleSafe main screen built in Lab 1" onerror="this.remove()">
+          <a class="more" href="#journal-lab1">Read the full reflection<span class="vh"> for Lab 1</span></a>
         </div>
       </article>
       <article class="tile">
@@ -422,7 +455,7 @@ code { font-family: inherit; font-weight: 600; }
           <h3>Now it listens.</h3>
           <p>A complaint form for officer name, badge number, location, amount and agency, with sent complaints shown in a list.</p>
           <p class="ref">Compose redraws when a <code>mutableStateOf</code> value changes, and <code>remember</code> keeps it between redraws. Hoisting the state to the parent let the form and the list share data.</p>
-          <img class="shot" src="images/lab2.png" alt="Complaint registration form from Lab 2" onerror="this.remove()">
+          <a class="more" href="#journal-lab2">Read the full reflection<span class="vh"> for Lab 2</span></a>
         </div>
       </article>
       <article class="tile">
@@ -432,7 +465,7 @@ code { font-family: inherit; font-weight: 600; }
           <h3>One colour, everywhere.</h3>
           <p>A Material 3 scheme generated from the SDG 16 blue, IBM Plex Sans, rounded Cards, dark theme and colour animations.</p>
           <p class="ref">Keeping colour, type and shape in the theme files let me restyle the whole app without touching each screen, and dark mode came almost for free.</p>
-          <img class="shot" src="images/lab3.png" alt="Material themed WhistleSafe home screen from Lab 3" onerror="this.remove()">
+          <a class="more" href="#journal-lab3">Read the full reflection<span class="vh"> for Lab 3</span></a>
         </div>
       </article>
       <article class="tile">
@@ -442,7 +475,7 @@ code { font-family: inherit; font-weight: 600; }
           <h3>Many screens. One memory.</h3>
           <p>Navigation Compose with routes, and one shared <code>AduanViewModel</code> holding the data as a StateFlow.</p>
           <p class="ref">The ViewModel keeps the list when the phone rotates, which <code>remember</code> cannot. Passing an id in the route (<code>butiran/{id}</code>) showed me how screens hand data to each other.</p>
-          <img class="shot" src="images/lab4.png" alt="Bottom navigation and complaint list from Lab 4" onerror="this.remove()">
+          <a class="more" href="#journal-lab4">Read the full reflection<span class="vh"> for Lab 4</span></a>
         </div>
       </article>
       <article class="tile">
@@ -452,7 +485,7 @@ code { font-family: inherit; font-weight: 600; }
           <h3>Close it. It's still there.</h3>
           <p>A Room Entity, a DAO that returns a Flow, a singleton database and a Repository between the data and the ViewModel.</p>
           <p class="ref">Complaints now survive a restart, which I checked in the Database Inspector. Because the DAO returns a Flow, the list updates itself without extra code.</p>
-          <img class="shot" src="images/lab5.png" alt="Room table in the Database Inspector, Lab 5" onerror="this.remove()">
+          <a class="more" href="#journal-lab5">Read the full reflection<span class="vh"> for Lab 5</span></a>
         </div>
       </article>
     </div>
@@ -490,6 +523,7 @@ code { font-family: inherit; font-weight: 600; }
         <div class="spec"><h4>What it does</h4><p>Eight screens: the six from Project 1, plus Data Integriti (World Bank API) and Komuniti (Firestore feed). GPS fills in the location and Room keeps reports offline.</p></div>
         <div class="spec"><h4>Lessons learned</h4><p>The key decision was what not to share: Firestore only receives agency, location, amount and time. Fixing a KSP and Gradle build conflict taught me to read errors before changing code.</p></div>
       </div>
+      <p class="morewrap"><a class="more" href="#journal-project2">Read the full reflection<span class="vh"> for Project 2</span></a></p>
     </article>
 
     <article class="product" aria-labelledby="p1-title">
@@ -505,6 +539,7 @@ code { font-family: inherit; font-weight: 600; }
         <div class="spec"><h4>What it does</h4><p>Home, Daftar Aduan, Senarai Aduan with a detail view, Profil, Info and Pilihan, with validation, totals per agency, anonymous mode and dark theme.</p></div>
         <div class="spec"><h4>Lessons learned</h4><p>Planning routes and UI state first made new screens easy to add. My lecturer pointed out that a detail view isn't a screen of its own, so I designed screens with a real purpose.</p></div>
       </div>
+      <p class="morewrap"><a class="more" href="#journal-project1">Read the full reflection<span class="vh"> for Project 1</span></a></p>
     </article>
   </div>
 </section>
@@ -517,6 +552,100 @@ code { font-family: inherit; font-weight: 600; }
       <p><span class="s">At the start of the semester I could only place text on a screen.</span> <span class="s">Rebuilding the same app every week showed me how a real Android app is layered.</span></p>
       <p><span class="s">The UI shows state, the ViewModel holds it, and the Repository decides where it comes from.</span> <span class="s">Room, Retrofit and Firestore are just different sources behind it.</span></p>
       <p><span class="s">I now plan the data before the screens.</span> <span class="s">An app about reporting corruption has to protect its users, so privacy decided what goes to the cloud.</span></p>
+    </div>
+    <div class="journal">
+      <p class="journal-intro">The full story, lab by lab. All names and amounts in the screenshots are test data.</p>
+      <article class="entry n2" id="journal-lab1" aria-labelledby="j-lab1">
+        <header><p class="tile-kicker">Lab 1</p><h3 id="j-lab1">Building the interface</h3></header>
+        <div class="shots">
+          <figure class="ph"><a href="images/lab1-first.jpg" target="_blank" rel="noopener"><img src="images/lab1-first.jpg" width="362" height="781" loading="lazy" alt="First WhistleSafe home screen with an ASCII banner, a scrolling strip and long menu text"></a><figcaption>First version: crowded</figcaption></figure>
+          <figure class="ph"><a href="images/lab1-final.jpg" target="_blank" rel="noopener"><img src="images/lab1-final.jpg" width="385" height="857" loading="lazy" alt="Final Lab 1 home screen with a short message, five menu boxes and a bottom bar"></a><figcaption>Final version: only what is needed</figcaption></figure>
+        </div>
+        <div class="notes">
+          <h4>What I built</h4><p>I rebuilt the main screen of MACC Mobile as WhistleSafe, my own bribery reporting app for SDG 16. A <code>Column</code> stacks the page from top to bottom, a <code>Row</code> puts menu tiles side by side, and a <code>Box</code> draws the borders and the white block that shows which tab the user is on.</p>
+          <h4>What was difficult</h4><p>Spacing. My first version had an ASCII banner, a warning strip and a description on every tile, and it looked messy. I fixed it by removing things and adjusting the padding again and again until the menu was the first thing you notice.</p>
+          <h4>What I learned</h4><p>The lecture explained that Column is vertical, Row is horizontal and Box layers things. I only really understood it after changing the values myself and watching the screen move. I also learned that a simple screen takes more decisions than a busy one.</p>
+        </div>
+      </article>
+      <article class="entry n2" id="journal-lab2" aria-labelledby="j-lab2">
+        <header><p class="tile-kicker">Lab 2</p><h3 id="j-lab2">Making the screen respond</h3></header>
+        <div class="shots">
+          <figure class="ph"><a href="images/lab2-form.jpg" target="_blank" rel="noopener"><img src="images/lab2-form.jpg" width="560" height="1245" loading="lazy" alt="Complaint form with officer name, badge number, location, amount and agency filled in"></a><figcaption>Changing agency keeps the typed text</figcaption></figure>
+          <figure class="ph"><a href="images/lab2-list.jpg" target="_blank" rel="noopener"><img src="images/lab2-list.jpg" width="560" height="1245" loading="lazy" alt="Senarai Aduan screen showing four sent complaints"></a><figcaption>Sent complaints appear in the list</figcaption></figure>
+        </div>
+        <div class="notes">
+          <h4>What I built</h4><p>I added a complaint form with five inputs: officer name, badge number, location, amount and agency. After pressing Hantar Aduan, the report shows up in Senarai Aduan.</p>
+          <h4>What was difficult</h4><p>At first the screen did not change when I expected it to, and I could not see why. The reason is that Compose does not watch normal variables. It only redraws when a state value changes.</p>
+          <h4>What I learned</h4><p><code>mutableStateOf</code> tells Compose that something changed, and <code>remember</code> keeps the value during the redraw. That is why picking another agency does not clear the other boxes. Moving the state up to <code>WhistleApp</code> (state hoisting) let the form and the list use the same data.</p>
+          <figure class="code"><a href="images/lab2-state.jpg" target="_blank" rel="noopener"><img src="images/lab2-state.jpg" width="650" height="608" loading="lazy" alt="Kotlin code of WhistleApp using remember and mutableStateOf"></a><figcaption>WhistleApp holds the state and passes it down to HomeContent.</figcaption></figure>
+        </div>
+      </article>
+      <article class="entry n2" id="journal-lab3" aria-labelledby="j-lab3">
+        <header><p class="tile-kicker">Lab 3</p><h3 id="j-lab3">One theme for the whole app</h3></header>
+        <div class="shots">
+          <figure class="ph"><a href="images/lab3-light.jpg" target="_blank" rel="noopener"><img src="images/lab3-light.jpg" width="560" height="1245" loading="lazy" alt="Lab 3 home screen in white and blue"></a><figcaption>Light theme</figcaption></figure>
+          <figure class="ph"><a href="images/lab3-dark.jpg" target="_blank" rel="noopener"><img src="images/lab3-dark.jpg" width="560" height="1245" loading="lazy" alt="Lab 3 home screen in the dark colour scheme"></a><figcaption>Dark theme, follows the phone</figcaption></figure>
+        </div>
+        <div class="notes">
+          <h4>What I built</h4><p>I moved WhistleSafe from the black and white look to a white and SDG blue theme with light and dark colour schemes, rounded cards and a small animation when a tile is pressed.</p>
+          <h4>What was difficult</h4><p>Theming was confusing because the colours are not written on the screen itself. I had to follow the path from <code>Color.kt</code> to the theme and then to each composable before it made sense.</p>
+          <h4>What I learned</h4><p>Colours should not be hard-coded in a screen. All my cards use one <code>AppCard</code>, so one change there updates every card in the app. Because the whole app is wrapped in one theme, dark mode worked on every screen without extra code.</p>
+          <figure class="code"><a href="images/lab3-appcard.jpg" target="_blank" rel="noopener"><img src="images/lab3-appcard.jpg" width="1200" height="683" loading="lazy" alt="Kotlin code of the AppCard composable"></a><figcaption>AppCard takes every colour and shape from MaterialTheme.</figcaption></figure>
+        </div>
+      </article>
+      <article class="entry n2" id="journal-lab4" aria-labelledby="j-lab4">
+        <header><p class="tile-kicker">Lab 4</p><h3 id="j-lab4">Many screens, one source of data</h3></header>
+        <div class="shots">
+          <figure class="ph"><a href="images/lab4-list.jpg" target="_blank" rel="noopener"><img src="images/lab4-list.jpg" width="560" height="1201" loading="lazy" alt="Senarai aduan screen with one report"></a><figcaption>Tap a report in the list</figcaption></figure>
+          <figure class="ph"><a href="images/lab4-detail.jpg" target="_blank" rel="noopener"><img src="images/lab4-detail.jpg" width="560" height="1201" loading="lazy" alt="Butiran aduan screen showing the full details of that report"></a><figcaption>The id opens the right details</figcaption></figure>
+        </div>
+        <div class="notes">
+          <h4>What I built</h4><p>I split the app into separate screens with Navigation Compose: home, form, list and details. All of them share one <code>AduanViewModel</code>.</p>
+          <h4>What was difficult</h4><p>I was confused about how the ViewModel shares data between screens, because no screen sends the list to another one. Now I see that every screen simply reads from the same source using <code>collectAsState</code>.</p>
+          <h4>What I learned</h4><p>The list only sends an id through the route <code>butiran/{id}</code>, and the details screen uses it to find the report. I also learned the limit of <code>remember</code> from Lab 2: it loses the data when the phone rotates, but the ViewModel keeps it.</p>
+          <figure class="code"><a href="images/lab4-routes.jpg" target="_blank" rel="noopener"><img src="images/lab4-routes.jpg" width="1180" height="405" loading="lazy" alt="Kotlin code of the Routes object with home, daftar, senarai and butiran"></a><figcaption>All routes are kept in one object.</figcaption></figure>
+        </div>
+      </article>
+      <article class="entry n1" id="journal-lab5" aria-labelledby="j-lab5">
+        <header><p class="tile-kicker">Lab 5</p><h3 id="j-lab5">Data that stays</h3></header>
+        <div class="shots">
+          <figure class="ph"><a href="images/lab5-home.jpg" target="_blank" rel="noopener"><img src="images/lab5-home.jpg" width="560" height="1249" loading="lazy" alt="Lab 5 home screen showing two reports and the total amount"></a><figcaption>The total updates by itself after saving</figcaption></figure>
+        </div>
+        <div class="notes">
+          <h4>What I built</h4><p>I added a Room database, so reports are saved on the phone. The data now passes through five layers: Entity, DAO, Database, Repository and ViewModel.</p>
+          <h4>What was difficult</h4><p>There were many new files for something that looks like one Save button. It helped to follow a single report: the form calls the ViewModel, <code>viewModelScope.launch</code> calls the Repository, and the DAO inserts the row.</p>
+          <h4>What I learned</h4><p>Because the query returns a <code>Flow</code>, the list and the total on the home screen update without a refresh. I did not want to only trust the screen, so I saved a report for John, RM 800, and opened the Database Inspector. The same row was there.</p>
+          <figure class="code"><a href="images/lab5-dao.jpg" target="_blank" rel="noopener"><img src="images/lab5-dao.jpg" width="900" height="712" loading="lazy" alt="Kotlin code of the AduanDao interface"></a><figcaption>The DAO: insert is a suspend function, the query returns a Flow.</figcaption></figure>
+        </div>
+        <figure class="code full"><a href="images/lab5-inspector.jpg" target="_blank" rel="noopener"><img src="images/lab5-inspector.jpg" width="968" height="104" loading="lazy" alt="Database Inspector table with the row for john, KL, 800, Imigresen"></a><figcaption>Database Inspector: the row with id 4 is the report I had just saved.</figcaption></figure>
+      </article>
+      <article class="entry n3" id="journal-project1" aria-labelledby="j-project1">
+        <header><p class="tile-kicker">Project 1</p><h3 id="j-project1">From lab exercise to a real app</h3></header>
+        <div class="shots">
+          <figure class="ph"><a href="images/project1-home.jpg" target="_blank" rel="noopener"><img src="images/project1-home.jpg" width="560" height="1246" loading="lazy" alt="Project 1 home screen greeting John"></a><figcaption>Home, with the user's nickname</figcaption></figure>
+          <figure class="ph"><a href="images/project1-profil.jpg" target="_blank" rel="noopener"><img src="images/project1-profil.jpg" width="560" height="1246" loading="lazy" alt="Profil screen with total amount, average and a bar for each agency"></a><figcaption>Totals worked out from the reports</figcaption></figure>
+          <figure class="ph"><a href="images/project1-delete.jpg" target="_blank" rel="noopener"><img src="images/project1-delete.jpg" width="560" height="1246" loading="lazy" alt="Dark theme dialog asking to confirm deleting all reports"></a><figcaption>Deleting asks first</figcaption></figure>
+        </div>
+        <div class="notes">
+          <h4>What I built</h4><p>I turned the Lab 4 app into a complete one, with form validation, a profile with totals for each agency, an information page, anonymous mode, a dark theme and a delete option.</p>
+          <h4>What was difficult</h4><p>Giving every screen a purpose. A details view only continues the list, so it does not really count as another main screen. That made me rethink Profil, Info and Pilihan so that each one does something useful.</p>
+          <h4>What I learned</h4><p>Data flows down to the screens and events flow up to the ViewModel. With one <code>AduanUiState</code>, a new report updates the banner, the counter and the profile together. I also learned that design choices matter for this topic: a person reporting bribery may be afraid, so the app never asks for their IC or email.</p>
+        </div>
+      </article>
+      <article class="entry n3" id="journal-project2" aria-labelledby="j-project2">
+        <header><p class="tile-kicker">Project 2</p><h3 id="j-project2">Connecting to the outside world</h3></header>
+        <div class="shots">
+          <figure class="ph"><a href="images/project2-gps.jpg" target="_blank" rel="noopener"><img src="images/project2-gps.jpg" width="560" height="1180" loading="lazy" alt="Daftar aduan form with the location filled in by GPS, blurred for privacy"></a><figcaption>GPS fills in the location (blurred here)</figcaption></figure>
+          <figure class="ph"><a href="images/project2-data.jpg" target="_blank" rel="noopener"><img src="images/project2-data.jpg" width="560" height="1180" loading="lazy" alt="Data Integriti screen showing a score of +0.56 and the yearly trend"></a><figcaption>World Bank score for Malaysia</figcaption></figure>
+          <figure class="ph"><a href="images/project2-share.jpg" target="_blank" rel="noopener"><img src="images/project2-share.jpg" width="560" height="1180" loading="lazy" alt="Home screen with a message that the alert was shared to Komuniti"></a><figcaption>Alert shared to Komuniti</figcaption></figure>
+        </div>
+        <div class="notes">
+          <h4>What I built</h4><p>I added three outside sources to the Room app: corruption scores from the World Bank API, the phone's GPS, and a shared alert feed in Cloud Firestore.</p>
+          <h4>What was difficult</h4><p>The GPS button first filled in a code like EQ9C+2H instead of an address, which is useless in a report. The location helper now builds the text from the street, area and state, and adds the coordinates. A Gradle and KSP conflict also stopped the build until one setting was corrected.</p>
+          <h4>What I learned</h4><p>Outside data can be slow or fail, so the API screen needs a loading state and an error message with a retry button. The biggest lesson was about privacy: the full report stays in Room, and Firestore never gets the officer's name or badge number.</p>
+          <figure class="code"><a href="images/project2-firestore.jpg" target="_blank" rel="noopener"><img src="images/project2-firestore.jpg" width="692" height="260" loading="lazy" alt="Firestore document with agency, amount, location and timestamp"></a><figcaption>Firestore receives four fields only. The location is blurred for this page.</figcaption></figure>
+        </div>
+      </article>
     </div>
   </div>
 </section>
